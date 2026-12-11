@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sebastián Millán (Akatosh-J35) — Akatosh ADVANCE Portfolio</title>
+  <meta name="description" content="Portafolio interactivo 32-bit estilo Game Boy Advance de Sebastián Millán Sánchez (Akatosh-J35): Tecnología, Desarrollo Web & Móvil, Bases de Datos y Gestión de Proyectos Digitales." />
+  <meta property="og:title" content="Sebastián Millán (Akatosh-J35) — Akatosh ADVANCE" />
+  <meta property="og:description" content="Explora mis proyectos (SounDeck, Clientes TI: Ingeniería Roch's y 7 Luz SpA, MenteLab, TS Support, The Seed), perfil con sprite 32-bit, stack multiplataforma y CV ejecutivo." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-console">
+
+  <!-- Fondo fotográfico de oficina en escritorio (bg-office.jpg) -->
+  <div class="room-backdrop" aria-hidden="true"></div>
+
+  <!-- Barra superior fija: Identidad + Controles globales (Vista Rápida y Audio) -->
+  <header class="top-hud">
+    <div class="top-hud-inner">
+      <div class="hud-brand">
+        <span class="hud-status-dot" aria-hidden="true"></span>
+        <span class="hud-name">SEBASTIÁN MILLÁN</span>
+        <span class="hud-tag">AKATOSH-J35</span>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" id="btn-sound-toggle" class="hud-btn hud-btn-sound" aria-pressed="true" title="Activar o silenciar efectos 32-bit (Tecla M)">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label">SFX ON</span>
+        </button>
+
+        <button type="button" id="btn-view-toggle" class="hud-btn hud-btn-reader" aria-pressed="false" title="Alternar entre Consola y Modo Rápido Ejecutivo (Tecla V)">
+          <span id="view-icon" aria-hidden="true">⚡</span>
+          <span id="view-label">MODO RÁPIDO / CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MODO 1: CONSOLA PORTÁTIL AKATOSH ADVANCE
+       - Escritorio: Silueta ergonómica Game Boy Advance Indigo
+       - Móvil vertical: Silueta cuadrada clásica Game Boy Color
+       ========================================================= -->
+  <main id="console-stage" class="console-stage">
+
+    <!-- Franja destacada de Modo Rápido para reclutadores o visitas con prisa -->
+    <aside class="quick-access-banner" role="region" aria-label="Acceso rápido a currículum y vista ejecutiva">
+      <div class="quick-access-copy">
+        <span class="quick-access-pill">VISTA DIRECTA</span>
+        <span class="quick-access-text"><strong>¿Con prisa o revisando para un puesto?</strong> Lee mi perfil, proyectos y experiencia sin usar la consola.</span>
+      </div>
+      <div class="quick-access-actions">
+        <button type="button" id="banner-open-reader" class="quick-btn quick-btn-gold">
+          ⚡ Abrir Modo Rápido (CV) →
+        </button>
+        <a href="CV_Sebastian_Millan.pdf" download="CV_Sebastian_Millan.pdf" class="quick-btn quick-btn-pdf">
+          ⬇ Descargar PDF
+        </a>
+      </div>
+    </aside>
+
+    <!-- Selector rápido de cartuchos físicos -->
+    <div class="cartridge-rack" role="region" aria-label="Cartuchos de proyectos disponibles">
+      <span class="rack-label">CARTUCHOS:</span>
+      <div class="rack-list" id="cartridge-rack-list">
+        <button type="button" class="cart-pill active" data-cart-idx="0">01. SounDeck</button>
+        <button type="button" class="cart-pill" data-cart-idx="1">02. Clientes TI</button>
+        <button type="button" class="cart-pill" data-cart-idx="2">03. MenteLab</button>
+        <button type="button" class="cart-pill" data-cart-idx="3">04. TS Support</button>
+        <button type="button" class="cart-pill" data-cart-idx="4">05. The Seed</button>
+        <button type="button" class="cart-pill" data-cart-idx="5">06. Arcade JS</button>
+      </div>
+    </div>
+
+    <!-- Chasis sólido Morado Índigo -->
+    <section class="gba-shell" aria-label="Consola interactiva Akatosh ADVANCE">
+      <!-- Botones superiores curvos L y R (Escritorio GBA) -->
+      <button type="button" class="gba-shoulder gba-shoulder-l" data-action="prev-tab" title="Pestaña anterior (L)">L</button>
+      <button type="button" class="gba-shoulder gba-shoulder-r" data-action="next-tab" title="Siguiente pestaña (R)">R</button>
+
+      <!-- Emblema ovalado superior estilo GBA original -->
+      <div class="gba-oval-badge" aria-hidden="true">
+        <span>Akatosh</span>
+      </div>
+
+      <!-- Ranura superior de cartucho -->
+      <div class="gba-cart-slot" aria-hidden="true">
+        <span id="inserted-cart-badge" class="inserted-cart-label">CART: 01_SOUNDECK</span>
+      </div>
+
+      <!-- Cuerpo principal -->
+      <div class="gba-body-grid">
+
+        <!-- ZONA DE PANTALLA LCD 32-BIT -->
+        <div class="gba-screen-housing">
+          <div class="gba-bezel">
+            <!-- LED Power para modo vertical GBC -->
+            <div class="gbc-power-side" aria-hidden="true">
+              <span class="power-led"></span>
+              <span class="power-text">POWER</span>
+            </div>
+
+            <!-- Pantalla retroiluminada 32-bit a color -->
+            <div class="gba-lcd" id="gba-lcd" tabindex="0" role="region" aria-label="Pantalla 32-bit del portafolio">
+              <div class="lcd-scanlines" aria-hidden="true"></div>
+
+              <!-- Pantalla de arranque estilo 32-bit GBA -->
+              <div id="boot-overlay" class="boot-overlay">
+                <div class="boot-logo-wrap">
+                  <div class="boot-pixel-crown" aria-hidden="true">▲ 32-BIT SYSTEM ▲</div>
+                  <div class="boot-title">Akatosh</div>
+                  <div class="boot-sub">ADVANCE OS • PORTFOLIO</div>
+                </div>
+                <p class="boot-hint">▶ PULSA [A] O TOCA PARA INICIAR</p>
+                <button type="button" id="boot-quick-btn" class="boot-quick-btn">
+                  ⚡ O IR DIRECTO AL MODO RÁPIDO / CV
+                </button>
+              </div>
+
+              <!-- Barra de pestañas 32-bit -->
+              <div class="os-topbar">
+                <nav class="os-tabs" id="os-tabs" role="tablist" aria-label="Secciones del portafolio">
+                  <button type="button" class="os-tab active" data-tab="0" role="tab" aria-selected="true">PROYECTOS</button>
+                  <button type="button" class="os-tab" data-tab="1" role="tab" aria-selected="false">PERFIL</button>
+                  <button type="button" class="os-tab" data-tab="2" role="tab" aria-selected="false">STACK/OS</button>
+                  <button type="button" class="os-tab" data-tab="3" role="tab" aria-selected="false">CONTACTO</button>
+                </nav>
+              </div>
+
+              <!-- Contenedor dinámico de vistas 32-bit dentro del LCD -->
+              <div class="os-viewport" id="os-viewport">
+                <!-- Renderizado por app.js -->
+              </div>
+
+              <!-- Barra inferior de estado 32-bit -->
+              <div class="os-footer-bar">
+                <span id="os-status-hint">◀▶ SECCIÓN • ▲▼ MOVER • [A] ABRIR</span>
+                <span class="os-battery">32-BIT • 100%</span>
+              </div>
+            </div>
+
+            <!-- Marca inferior del bisel: Akatosh ADVANCE -->
+            <div class="gba-bezel-bottom">
+              <span class="gba-model-text">Akatosh <span class="gba-advance-italic">ADVANCE</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONA DE CONTROLES IZQUIERDOS (D-Pad + Start/Select en GBA; D-Pad en GBC) -->
+        <div class="gba-controls-left">
+          <div class="dpad" role="group" aria-label="Cruceta direccional">
+            <button type="button" class="dpad-btn dpad-up" data-action="up" aria-label="Arriba">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-action="left" aria-label="Izquierda">◀</button>
+            <div class="dpad-center" aria-hidden="true"><span></span></div>
+            <button type="button" class="dpad-btn dpad-right" data-action="right" aria-label="Derecha">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-action="down" aria-label="Abajo">▼</button>
+          </div>
+
+          <div class="sys-buttons">
+            <button type="button" class="sys-pill-btn" data-action="start" title="Menú Principal (Start)">
+              <span class="pill-label">START</span>
+              <span class="pill-cap"></span>
+            </button>
+            <button type="button" class="sys-pill-btn" data-action="select" title="Vista Rápida CV (Select)">
+              <span class="pill-label">SELECT</span>
+              <span class="pill-cap"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONA DE CONTROLES DERECHOS (Power LED + A/B + Parlante en GBA; A/B + Parlante en GBC) -->
+        <div class="gba-controls-right">
+          <!-- Indicador POWER en el ala derecha tal como en la GBA original -->
+          <div class="gba-right-power" aria-hidden="true">
+            <span class="power-led"></span>
+            <span class="power-text">POWER</span>
+          </div>
+
+          <div class="ab-cluster" role="group" aria-label="Botones de acción A y B">
+            <button type="button" class="ab-btn btn-b" data-action="b" aria-label="Botón B (Volver)">
+              <span>B</span>
+            </button>
+            <button type="button" class="ab-btn btn-a" data-action="a" aria-label="Botón A (Confirmar)">
+              <span>A</span>
+            </button>
+          </div>
+
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Leyenda discreta de teclado en PC -->
+    <p class="keyboard-legend">
+      Teclado: <strong>Flechas / WASD</strong> navegar • <strong>Enter / Z</strong> botón A • <strong>Esc / X</strong> botón B • <strong>V</strong> Vista Rápida CV • <strong>M</strong> Audio
+    </p>
+  </main>
+
+  <!-- =========================================================
+       MODO 2: VISTA RÁPIDA / MODO LECTURA (CV EJECUTIVO COMPLETO)
+       ========================================================= -->
+  <section id="reader-stage" class="reader-stage hidden" aria-label="Vista Rápida Ejecutiva del Portafolio y CV">
+    <div class="reader-container">
+
+      <!-- Encabezado ejecutivo -->
+      <div class="reader-hero">
+        <div class="reader-hero-info">
+          <div class="reader-badge">DISPONIBILIDAD INMEDIATA • SANTIAGO, CHILE</div>
+          <h1>Sebastián Ignacio Millán Sánchez</h1>
+          <p class="reader-headline">Tecnología y Proyectos Digitales • Desarrollo Web &amp; Software • Gestión Comercial</p>
+          <p class="reader-summary">
+            Profesional con perfil híbrido que combina coordinación de proyectos TI, desarrollo de aplicaciones web y móviles (MVP),
+            administración de bases de datos, aseguramiento de calidad (QA) y gestión comercial multicanal. Integra herramientas de IA
+            (<strong>Gemini, Claude y ChatGPT</strong>) de forma técnica y profesional en flujos de desarrollo y productividad.
+          </p>
+        </div>
+
+        <div class="reader-cta-box">
+          <a href="CV_Sebastian_Millan.pdf" download="CV_Sebastian_Millan.pdf" class="reader-btn reader-btn-primary">
+            ⬇ Descargar CV (PDF)
+          </a>
+          <a href="https://wa.me/56957371314" target="_blank" rel="noopener noreferrer" class="reader-btn reader-btn-secondary">
+            💬 WhatsApp (+56 9 5737 1314)
+          </a>
+          <button type="button" id="reader-copy-email" class="reader-btn reader-btn-secondary">
+            📋 sebastian.ms2701@gmail.com
+          </button>
+          <div class="reader-social-row">
+            <a href="https://www.linkedin.com/in/sebastian-millan-sanchez-b7160b342" target="_blank" rel="noopener noreferrer" class="reader-link-chip">LinkedIn ↗</a>
+            <a href="https://github.com/Akatosh-J35" target="_blank" rel="noopener noreferrer" class="reader-link-chip">GitHub (Akatosh-J35) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyectos Destacados -->
+      <div class="reader-section">
+        <h2>Proyectos Destacados y Casos de Estudio</h2>
+        <div class="reader-grid-2">
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">APP ANDROID + WEB</span>
+              <a href="https://akatosh-j35.github.io/SounDeck-App/" target="_blank" rel="noopener noreferrer" class="reader-ext-link">Ver proyecto ↗</a>
+            </div>
+            <h3>SounDeck — Reproductor Local Offline</h3>
+            <p>Aplicación Android 100 % offline y sin anuncios para reproducción local de audio, con 4 visualizadores reactivos en tiempo real, ecualizador nativo de 5 bandas y 4 temas visuales (incluyendo modo E-Ink).</p>
+            <div class="reader-tags">
+              <span>Android</span><span>Audio DSP / EQ</span><span>HTML5 / CSS / JS</span><span>Canvas 2D</span>
+            </div>
+          </article>
+
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">CLIENTE TI • EN VIGENCIA</span>
+              <a href="https://www.ingenieria-rochs.cl/" target="_blank" rel="noopener noreferrer" class="reader-ext-link">Visitar web ↗</a>
+            </div>
+            <h3>Ingeniería Roch's — Gestión TI &amp; Web</h3>
+            <p>Administración de base de datos, supervisión en desarrollo del CRM, supervisión de mantenimiento web, QA y coordinación del rediseño visual en curso junto al equipo de marketing. <em>(Solo se exhibe el sitio público por resguardo de información del cliente).</em></p>
+            <div class="reader-tags">
+              <span>PHP</span><span>HTML / CSS / JS</span><span>MySQL</span><span>phpMyAdmin</span><span>cPanel</span><span>QA</span>
+            </div>
+          </article>
+
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">CLIENTE TI • DESPACHADO</span>
+              <a href="https://7luzspa.cl/" target="_blank" rel="noopener noreferrer" class="reader-ext-link">Visitar web ↗</a>
+            </div>
+            <h3>7 Luz SpA — Rediseño &amp; Despliegue Web</h3>
+            <p>Dirección de rework visual, gestión del equipo, despliegue en hosting y aseguramiento de calidad (QA) alineado a los requerimientos del cliente y presupuesto. <em>(Solo se exhibe el sitio público por protección de datos del cliente).</em></p>
+            <div class="reader-tags">
+              <span>HTML / CSS</span><span>PHP</span><span>MySQL</span><span>cPanel</span><span>phpMyAdmin</span><span>QA</span>
+            </div>
+          </article>
+
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">PLATAFORMA EDUCATIVA</span>
+              <a href="https://mentelab-rouge.vercel.app/login" target="_blank" rel="noopener noreferrer" class="reader-ext-link">Ir a MenteLab ↗</a>
+            </div>
+            <h3>MenteLab — Preparación PAES</h3>
+            <p>Coordinador principal del equipo de desarrollo y encargado de la curaduría, estructuración y adaptación del banco de preguntas en base de datos, seleccionando y validando 993 reactivos de un total de 1.600.</p>
+            <div class="reader-tags">
+              <span>Liderazgo Técnico</span><span>Bases de Datos</span><span>Curaduría PAES</span><span>QA</span>
+            </div>
+          </article>
+
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">SISTEMA INTERNO TI</span>
+              <span class="reader-internal-badge">Uso Interno • The Seed</span>
+            </div>
+            <h3>TS Support — Mesa de Gestión de Tickets</h3>
+            <p>Plataforma interna diseñada para agilizar la comunicación, trazabilidad y resolución de incidencias entre usuarios internos y el equipo de TI dentro de Holding The Seed.</p>
+            <div class="reader-tags">
+              <span>Kotlin</span><span>Firebase Auth</span><span>Cloud Firestore</span><span>Soporte TI</span>
+            </div>
+          </article>
+
+          <article class="reader-card">
+            <div class="reader-card-top">
+              <span class="reader-card-tag">WEB &amp; BASES DE DATOS</span>
+              <a href="https://the-seed.cl/" target="_blank" rel="noopener noreferrer" class="reader-ext-link">Visitar the-seed.cl ↗</a>
+            </div>
+            <h3>The Seed Aceleradora — Infraestructura Web</h3>
+            <p>Coordinación de equipos TI, iteración de MVP, sitios web, landing pages y herramientas CRM. Administración y migración de bases de datos privadas en entornos cPanel con MariaDB y phpMyAdmin.</p>
+            <div class="reader-tags">
+              <span>PHP</span><span>MariaDB</span><span>phpMyAdmin</span><span>cPanel</span><span>CRM / MVP</span>
+            </div>
+          </article>
+        </div>
+
+        <article class="reader-card reader-card-compact">
+          <div class="reader-card-top">
+            <span class="reader-card-tag">LABORATORIO / BONUS</span>
+            <span class="reader-internal-badge">Prototipos Experimentales</span>
+          </div>
+          <h3>Minijuegos Retro en HTML5 &amp; Canvas</h3>
+          <p>Colección de prototipos arcade desarrollados en JavaScript puro y Canvas 2D (plataformas, conducción y arcade clásico) como laboratorio de lógica de colisiones, bucles de renderizado y control sin librerías externas.</p>
+        </article>
+      </div>
+
+      <!-- Stack Tecnológico y Sistemas Operativos -->
+      <div class="reader-section">
+        <h2>Stack Tecnológico, IA y Entornos Multiplataforma</h2>
+        <div class="reader-grid-2">
+          <div class="reader-card">
+            <h3>Desarrollo Web, Móvil y Datos</h3>
+            <ul class="reader-list">
+              <li><strong>Frontend &amp; Web:</strong> HTML5, CSS3, JavaScript (ES6+), PHP, diseño responsivo.</li>
+              <li><strong>Bases de Datos:</strong> MySQL, MariaDB, SQL Server, phpMyAdmin, Cloud Firestore.</li>
+              <li><strong>Móvil &amp; Scripting:</strong> Kotlin (Android), Python, administración en cPanel.</li>
+              <li><strong>IA Aplicada:</strong> Uso técnico y profesional de <strong>Gemini, Claude y ChatGPT</strong> para arquitectura, depuración, automatización y documentación.</li>
+            </ul>
+          </div>
+
+          <div class="reader-card">
+            <h3>Adaptabilidad de Sistemas Operativos</h3>
+            <ul class="reader-list">
+              <li><strong>Entorno Principal:</strong> Linux — <strong>Ubuntu LTS</strong> (flujo diario de desarrollo, terminal, servidores y scripting).</li>
+              <li><strong>Otras Distribuciones Linux:</strong> Experiencia real de uso y administración en <strong>Debian, Linux Mint, Kali Linux y Arch Linux</strong>.</li>
+              <li><strong>Multiplataforma:</strong> Manejo fluido en entornos <strong>Windows</strong> y <strong>macOS</strong> para pruebas cruzadas y soporte técnico.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiencia y Formación -->
+      <div class="reader-section">
+        <h2>Experiencia Laboral y Formación</h2>
+        <div class="reader-grid-2">
+          <div class="reader-card">
+            <h3>Trayectoria Profesional</h3>
+            <ul class="reader-timeline">
+              <li>
+                <strong>Gestión de Tecnología y Proyectos Digitales</strong> — The Seed Aceleradora de Negocios <span>(Nov 2025 – Actualidad)</span>
+              </li>
+              <li>
+                <strong>Vendedor &amp; Diseñador de Redes Sociales</strong> — Holding RTI · Agencias SCS / MRT <span>(Mar 2025 – Oct 2025)</span>
+              </li>
+              <li>
+                <strong>Ejecutivo de Admisión</strong> — Instituto Profesional AIEP <span>(Ene 2025 – Abr 2025)</span>
+              </li>
+              <li>
+                <strong>Ejecutivo de Telemarketing y Retención</strong> — Callsouth · Tenpo / BancoEstado Seguros <span>(Ago 2023 – Sep 2024)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reader-card">
+            <h3>Formación Académica y Certificaciones</h3>
+            <ul class="reader-timeline">
+              <li>
+                <strong>Ingeniería en Informática</strong> — Instituto Profesional AIEP <span>(2025 – Actualidad)</span>
+              </li>
+              <li>
+                <strong>Derecho</strong> — Universidad Autónoma de Chile <span>(2020 – 2024 · Estudios incompletos)</span>
+              </li>
+              <li>
+                <strong>Certificaciones:</strong> IA Generativa para mipymes (CENIA / SOFOFA – Hazlo con IA, 2025) • Introducción a Python (Sololearn, 2025) • Técnicas de Atención al Cliente (SENCE, 2023).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="reader-bottom-bar">
+        <button type="button" id="btn-back-to-console" class="reader-btn reader-btn-primary">
+          🎮 Volver a Akatosh ADVANCE
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Toast de notificación -->
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
